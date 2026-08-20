@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplementary media — Surprise-evoked Sensorimotor Disruptions</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12151a; --line:#22262d;
+    --ink:#e8e6df; --ink-mute:#7b7e85;
+    --emp:#d1495b; --haif:#2e8b57; --ofc:#4fa3c4;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;}
+  body{line-height:1.6;}
+  .wrap{max-width:920px; margin:0 auto; padding:5rem 1.5rem 6rem;}
+
+  header{margin-bottom:4rem;}
+  .eyebrow{font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-mute); margin:0 0 .9rem;}
+  h1{font-size:28px; font-weight:600; line-height:1.3; margin:0 0 .9rem; letter-spacing:-.01em;}
+  .sub{color:#a9acb3; font-size:15.5px; max-width:62ch; margin:0;}
+
+  .divider{border:none; border-top:1px solid var(--line); margin:3.2rem 0;}
+
+  section{margin-bottom:1rem;}
+  .sec-head{display:flex; align-items:baseline; gap:.7rem; margin-bottom:1rem;}
+  .sec-tag{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    padding:.2rem .55rem; border-radius:3px; white-space:nowrap;}
+  .tag-base{color:var(--haif); background:rgba(46,139,87,.13); border:1px solid rgba(46,139,87,.35);}
+  .tag-pert{color:var(--emp); background:rgba(209,73,91,.13); border:1px solid rgba(209,73,91,.35);}
+  .tag-mech{color:var(--ofc); background:rgba(79,163,196,.13); border:1px solid rgba(79,163,196,.35);}
+  .sec-title{font-size:19px; font-weight:600; margin:0;}
+  .sec-note{color:#a9acb3; font-size:14.5px; max-width:68ch; margin:.3rem 0 1.4rem;}
+
+  .media-card{background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    overflow:hidden; margin-bottom:1.6rem;}
+  .media-card img, .media-card video{display:block; width:100%; height:auto; background:#000;}
+  .caption{padding:.9rem 1.1rem; border-top:1px solid var(--line); font-size:13.5px;
+    color:#a9acb3;}
+  .caption b{color:var(--ink); font-weight:600;}
+
+  .pair{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;}
+  @media (max-width:720px){ .pair{grid-template-columns:1fr;} }
+
+  footer{margin-top:4rem; padding-top:1.6rem; border-top:1px solid var(--line);
+    font-size:13px; color:var(--ink-mute);}
+  footer a{color:var(--ofc); text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Supplementary media</p>
+    <h1>Surprise-evoked sensorimotor disruptions, explained through hierarchical active inference</h1>
+    <p class="sub">Model behaviour referenced in the manuscript's computational results, shown as
+      video rather than static panels. Three clips: the continuous agent tracking with nothing
+      perturbing it, the same agent's response to an unexpected stimulus, and a short walkthrough
+      of the mechanism itself.</p>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-tag tag-base">Baseline</span>
+      <h2 class="sec-title">Continuous tracking, no perturbation</h2>
+    </div>
+    <p class="sec-note">The low-level agent alone, tracking a moving target under active
+      inference. Left: the 2D screen view the participant sees. Right: the same trial in the
+      full 3D state space, including the unobserved, uncontrolled depth axis.</p>
+    <div class="media-card">
+      <img src="cAI_0318_3d_exp1_ngp_2_screen.gif" alt="Continuous active inference tracking a moving target, 2D screen view alongside the 3D real-tracking state space" loading="lazy">
+      <div class="caption"><b>cAI_0318_3d_exp1</b> — belief (circle) and target (square) in the 2D screen view and the full 3D tracking space, single no-stimulus trial.</div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-tag tag-pert">Perturbed trial</span>
+      <h2 class="sec-title">Stimulus vs. no-stimulus, side by side</h2>
+    </div>
+    <p class="sec-note">The same tracking task run twice from matched conditions — once
+      undisturbed, once with a task-irrelevant stimulus partway through. Right column: the
+      resulting acceleration difference (stim &minus; no-stim) per axis, the signal the
+      computational fits in the manuscript are fit against.</p>
+    <div class="media-card">
+      <img src="hAI_0427_exp1_stimcomp_diff_ducoupled_acc.gif" alt="Dual-condition comparison of stimulus and no-stimulus tracking trials with the resulting per-axis acceleration difference" loading="lazy">
+      <div class="caption"><b>hAI_0427_exp1_stimcomp</b> — matched no-stim / stim trials (left) and the per-axis &Delta;acceleration this produces (right), decoupled precision route.</div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-tag tag-mech">Mechanism</span>
+      <h2 class="sec-title">How the model works</h2>
+    </div>
+    <p class="sec-note">A short walkthrough of the two-tier hierarchical structure: the
+      continuous agent performing the tracking task, and the discrete layer above it that
+      reacts to surprise by transiently reweighting sensory precision.</p>
+    <div class="pair">
+      <div class="media-card">
+        <video controls preload="metadata" playsinline>
+          <source src="AIFTracking_2026-07-04_17-20-51.mp4" type="video/mp4">
+        </video>
+        <div class="caption">Full walkthrough — hierarchical structure and the precision-gating mechanism.</div>
+      </div>
+      <div class="media-card">
+        <video controls preload="metadata" playsinline>
+          <source src="aif_tracking_preview_model1.mp4" type="video/mp4">
+        </video>
+        <div class="caption">Short preview — the continuous tracking model on its own.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Companion page to the manuscript's Computational Results section. Model and figures:
+    hAIF / neuroMONSTER project.
+  </footer>
+
+</div>
+</body>
+</html>
